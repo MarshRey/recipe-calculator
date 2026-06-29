@@ -1,0 +1,90 @@
+---
+import ToolLayout from '../../components/ToolLayout.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+
+const title = 'Baker’s Percentages Explained (With Examples)';
+const description = 'Learn how baker’s percentages work. Calculate hydration, scale bread recipes, and compare formulas using flour as the baseline.';
+const publishDate = '2026-06-26';
+const canonical = `${Astro.site?.toString().replace(/\/$/, '') ?? 'https://recipescalculator.com'}/blog/bakers-percentages-explained/`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  author: {
+    '@type': 'Organization',
+    name: 'Recipes Calculator',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Recipes Calculator',
+  },
+  datePublished: publishDate,
+  dateModified: publishDate,
+  url: canonical,
+};
+---
+
+<ToolLayout title={title} description={description} canonical={canonical} jsonLd={jsonLd}>
+  <div class="prose prose-slate max-w-none">
+    <p>
+      Baker’s percentages are a simple way to describe bread recipes. Instead of listing fixed weights, every ingredient is expressed as a percentage of the total flour weight. Flour is always 100%, and everything else — water, salt, yeast — is measured against that. This makes recipes easy to scale, compare, and remember.
+    </p>
+
+    <h2>How baker’s percentages work</h2>
+    <p>
+      Imagine a basic bread recipe with 500 grams of flour, 350 grams of water, 10 grams of salt, and 5 grams of yeast. In baker’s percentages:
+    </p>
+    <ul>
+      <li>Flour = 100%</li>
+      <li>Water = 70% (350 ÷ 500)</li>
+      <li>Salt = 2% (10 ÷ 500)</li>
+      <li>Yeast = 1% (5 ÷ 500)</li>
+    </ul>
+    <p>
+      The hydration of this dough is 70%, which is typical for an artisan-style loaf.
+    </p>
+
+    <h2>Why hydration matters</h2>
+    <p>
+      Hydration is the ratio of water to flour. It determines how wet, sticky, and open-crumbed your bread will be. Lower hydration doughs are easier to shape; higher hydration doughs produce bigger holes and a chewier texture but are harder to handle.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Hydration</th>
+          <th>Texture</th>
+          <th>Best for</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>55–65%</td><td>Firm, easy to shape</td><td>Sandwich bread, bagels</td></tr>
+        <tr><td>65–75%</td><td>Soft, slightly tacky</td><td>Country loaves, boules</td></tr>
+        <tr><td>75–85%</td><td>Wet, sticky</td><td>Ciabatta, focaccia</td></tr>
+        <tr><td>85%+</td><td>Very wet</td><td>High-hydration artisan breads</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Scaling with percentages</h2>
+    <p>
+      Once a recipe is written in percentages, scaling is simple. If you want to make two loaves and need 800 grams of flour total, multiply each percentage by 8. At 70% hydration, you need 560 grams of water. At 2% salt, you need 16 grams. Use our <a href="/tools/bakers-percentage-calculator/">baker’s percentage calculator</a> to do this automatically.
+    </p>
+
+    <h2>Comparing recipes</h2>
+    <p>
+      Percentages let you compare recipes at a glance. Two recipes with very different flour weights but the same hydration and salt percentage will behave similarly. This is why professional bakers prefer percentages over cups and tablespoons.
+    </p>
+
+    <h2>Tools for baker’s percentages</h2>
+    <p>
+      A digital scale is the only essential tool. Measuring by weight is faster, cleaner, and far more accurate than measuring by volume. Browse <AffiliateLink href="https://www.amazon.com/s?k=digital+kitchen+scale+bread+baking" label="digital scales for bread baking" /> to get started.
+    </p>
+
+    <h2>Conclusion</h2>
+    <p>
+      Baker’s percentages turn bread baking from guesswork into a system. Start with flour at 100%, express everything else as a percentage, and you can scale and compare any recipe. Try our <a href="/tools/bakers-percentage-calculator/">baker’s percentage calculator</a> to practice with your favorite formula.
+    </p>
+  </div>
+</ToolLayout>

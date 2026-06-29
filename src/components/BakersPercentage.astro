@@ -1,0 +1,180 @@
+---
+---
+
+<div data-bakers-percentage class="space-y-8">
+  <form data-percentage-form class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <div class="mb-6">
+      <label for="flour-weight" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Total Flour Weight (grams)</label>
+      <input
+        type="number"
+        id="flour-weight"
+        data-flour-weight
+        min="0"
+        step="1"
+        value="500"
+        class="mt-1 block w-full rounded-md border-slate-300 py-2 px-3 text-slate-900 focus:border-primary-500 focus:ring-primary-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+      />
+    </div>
+
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">Other Ingredients</h2>
+      <button
+        type="button"
+        data-add-ingredient
+        class="inline-flex items-center justify-center rounded-lg bg-primary-600 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-700 transition-colors"
+      >
+        Add Ingredient
+      </button>
+    </div>
+
+    <div data-ingredients-list class="space-y-3"></div>
+  </form>
+
+  <div data-results class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-4">Baker's Percentages</h2>
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-sm">
+        <thead>
+          <tr class="border-b border-slate-200 dark:border-slate-800">
+            <th class="py-3 px-4 text-left font-semibold text-slate-900 dark:text-slate-100">Ingredient</th>
+            <th class="py-3 px-4 text-right font-semibold text-slate-900 dark:text-slate-100">Weight (g)</th>
+            <th class="py-3 px-4 text-right font-semibold text-slate-900 dark:text-slate-100">Percentage</th>
+          </tr>
+        </thead>
+        <tbody data-results-body></tbody>
+      </table>
+    </div>
+    <p data-hydration class="mt-4 text-lg font-semibold text-primary-600 dark:text-primary-400"></p>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    'use strict';
+
+    function parseValue(value) {
+      const num = parseFloat(value);
+      return isNaN(num) ? 0 : num;
+    }
+
+    function formatNumber(num) {
+      return Math.round(num * 10) / 10;
+    }
+
+    function createRow() {
+      const div = document.createElement('div');
+      div.className = 'grid gap-3 sm:grid-cols-12 items-end';
+      div.innerHTML = `
+        <div class="sm:col-span-6">
+          <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Ingredient</label>
+          <input
+            type="text"
+            data-ingredient-name
+            placeholder="e.g. water"
+            class="block w-full rounded-md border-slate-300 py-2 px-3 text-slate-900 focus:border-primary-500 focus:ring-primary-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+          />
+        </div>
+        <div class="sm:col-span-5">
+          <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Weight (grams)</label>
+          <input
+            type="number"
+            data-ingredient-weight
+            min="0"
+            step="1"
+            placeholder="325"
+            class="block w-full rounded-md border-slate-300 py-2 px-3 text-slate-900 focus:border-primary-500 focus:ring-primary-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+          />
+        </div>
+        <div class="sm:col-span-1">
+          <button
+            type="button"
+            data-remove-ingredient
+            class="w-full inline-flex items-center justify-center rounded-lg bg-red-50 px-3 py-2 text-sm font-semibold text-red-600 hover:bg-red-100 transition-colors dark:bg-red-900/20 dark:text-red-400 dark:hover:bg-red-900/30"
+          >
+            ×
+          </button>
+        </div>
+      `;
+      return div;
+    }
+
+    function init(container) {
+      const form = container.querySelector('[data-percentage-form]');
+      const list = container.querySelector('[data-ingredients-list]');
+      const flourInput = container.querySelector('[data-flour-weight]');
+      const resultsBody = container.querySelector('[data-results-body]');
+      const hydrationEl = container.querySelector('[data-hydration]');
+
+      if (!form || !list) return;
+
+      function addRow(name = '', weight = '') {
+        const row = createRow();
+        row.querySelector('[data-ingredient-name]').value = name;
+        row.querySelector('[data-ingredient-weight]').value = weight;
+        row.querySelector('[data-remove-ingredient]')?.addEventListener('click', () => {
+          row.remove();
+          update();
+        });
+        row.querySelectorAll('input').forEach((el) => {
+          el.addEventListener('input', update);
+        });
+        list.appendChild(row);
+      }
+
+      container.querySelector('[data-add-ingredient]')?.addEventListener('click', () => addRow());
+
+      function update() {
+        const flourWeight = parseValue(flourInput?.value) || 1;
+        const rows = list.querySelectorAll(':scope > div');
+
+        resultsBody.innerHTML = '';
+        let waterWeight = 0;
+
+        rows.forEach((row) => {
+          const name = row.querySelector('[data-ingredient-name]')?.value || '';
+          const weight = parseValue(row.querySelector('[data-ingredient-weight]')?.value);
+          if (!name) return;
+
+          const percentage = (weight / flourWeight) * 100;
+          const isWater = name.toLowerCase().includes('water');
+          if (isWater) waterWeight += weight;
+
+          const tr = document.createElement('tr');
+          tr.className = 'border-b border-slate-200 dark:border-slate-800';
+          tr.innerHTML = `
+            <td class="py-3 px-4 font-medium text-slate-900 dark:text-slate-100">${name}</td>
+            <td class="py-3 px-4 text-right text-slate-700 dark:text-slate-300">${weight} g</td>
+            <td class="py-3 px-4 text-right text-slate-700 dark:text-slate-300">${formatNumber(percentage)}%</td>
+          `;
+          resultsBody.appendChild(tr);
+        });
+
+        if (resultsBody.children.length === 0) {
+          resultsBody.innerHTML = `
+            <tr>
+              <td colspan="3" class="py-6 px-4 text-center text-slate-500 dark:text-slate-400">
+                Add ingredients to see baker's percentages.
+              </td>
+            </tr>
+          `;
+        }
+
+        const hydration = (waterWeight / flourWeight) * 100;
+        if (hydrationEl) {
+          hydrationEl.textContent = waterWeight > 0 ? `Hydration: ${formatNumber(hydration)}%` : '';
+        }
+      }
+
+      form.addEventListener('input', update);
+
+      // Default ingredients
+      addRow('water', '325');
+      addRow('salt', '10');
+      addRow('yeast', '5');
+
+      update();
+    }
+
+    document.querySelectorAll('[data-bakers-percentage]').forEach(init);
+  })();
+</script>

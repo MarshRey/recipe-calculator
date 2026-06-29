@@ -1,0 +1,121 @@
+---
+import ToolLayout from '../../components/ToolLayout.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+
+const title = 'Ingredient Substitutions — What to Use When You Are Out';
+const description = 'A practical guide to common baking substitutions. Find replacements for eggs, buttermilk, brown sugar, baking powder, and more.';
+const canonical = `${Astro.site?.toString().replace(/\/$/, '') ?? 'https://recipescalculator.com'}/tools/ingredient-substitutions/`;
+
+const substitutions = [
+  {
+    ingredient: 'Buttermilk',
+    replacements: [
+      '1 cup milk + 1 tablespoon lemon juice or white vinegar. Let sit 5 minutes.',
+      '1 cup plain yogurt thinned with a little milk.',
+      '1 cup kefir.',
+    ],
+  },
+  {
+    ingredient: 'Eggs',
+    replacements: [
+      '1 egg = ¼ cup unsweetened applesauce',
+      '1 egg = 1 tablespoon ground flaxseed + 3 tablespoons water (let gel 5 minutes)',
+      '1 egg = ¼ cup mashed banana',
+      '1 egg = 3 tablespoons aquafaba (best for egg whites)',
+    ],
+  },
+  {
+    ingredient: 'Brown Sugar',
+    replacements: [
+      '1 cup brown sugar = 1 cup granulated sugar + 1 tablespoon molasses',
+      '1 cup brown sugar = 1 cup coconut sugar',
+    ],
+  },
+  {
+    ingredient: 'Baking Powder',
+    replacements: [
+      '1 teaspoon baking powder = ¼ teaspoon baking soda + ½ teaspoon cream of tartar',
+    ],
+  },
+  {
+    ingredient: 'Butter',
+    replacements: [
+      '1 cup butter = 1 cup coconut oil (slightly different texture)',
+      '1 cup butter = 1 cup mashed avocado (best in brownies or chocolate recipes)',
+      '1 cup butter = ¾ cup olive oil',
+    ],
+  },
+  {
+    ingredient: 'Heavy Cream',
+    replacements: [
+      '1 cup heavy cream = ¾ cup milk + ¼ cup melted butter',
+      '1 cup heavy cream = 1 cup evaporated milk (for cooking, not whipping)',
+    ],
+  },
+  {
+    ingredient: 'Cornstarch',
+    replacements: [
+      '1 tablespoon cornstarch = 2 tablespoons all-purpose flour (as thickener)',
+      '1 tablespoon cornstarch = 1 tablespoon arrowroot powder',
+    ],
+  },
+  {
+    ingredient: 'Honey',
+    replacements: [
+      '1 cup honey = 1¼ cups granulated sugar + ¼ cup extra liquid',
+      '1 cup honey = 1 cup maple syrup',
+      '1 cup honey = 1 cup agave nectar',
+    ],
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: substitutions.map((item) => ({
+    '@type': 'Question',
+    name: `What can I substitute for ${item.ingredient}?`,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.replacements.join(' '),
+    },
+  })),
+};
+---
+
+<ToolLayout title={title} description={description} canonical={canonical} jsonLd={jsonLd}>
+  <p class="text-slate-600 dark:text-slate-400 mb-8">
+    Running out of an ingredient does not have to ruin your recipe. Use this guide to find reliable substitutions for common baking and cooking ingredients.
+  </p>
+
+  <div class="space-y-6">
+    {
+      substitutions.map((item) => (
+        <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-3">{item.ingredient}</h2>
+          <ul class="list-disc list-inside space-y-1 text-slate-600 dark:text-slate-400">
+            {item.replacements.map((replacement) => (
+              <li>{replacement}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+
+  <section class="mt-12 prose prose-slate max-w-none">
+    <h2 class="dark:text-slate-100">Tips for successful substitutions</h2>
+    <ul>
+      <li><strong>Measure by weight when possible.</strong> Substitutions work best when you match the mass of the original ingredient.</li>
+      <li><strong>Consider texture.</strong> Applesauce adds moisture but not structure; flax eggs work better in dense baked goods than light cakes.</li>
+      <li><strong>Adjust liquid.</strong> Wet substitutes like honey or applesauce may require reducing other liquids in the recipe.</li>
+      <li><strong>Test small batches first.</strong> Every recipe reacts differently to substitutions.</li>
+    </ul>
+
+    <h2 class="dark:text-slate-100">Stock a versatile pantry</h2>
+    <p>
+      Keeping staples like molasses, applesauce, and vinegar on hand makes substitutions easy. Browse
+      <AffiliateLink href="https://www.amazon.com/s?k=baking+ingredients" label="baking ingredients on Amazon" /> or shop local for pantry basics.
+    </p>
+  </section>
+</ToolLayout>

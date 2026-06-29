@@ -1,0 +1,78 @@
+---
+import ToolLayout from '../../components/ToolLayout.astro';
+import BakersPercentage from '../../components/BakersPercentage.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+
+const title = 'Baker’s Percentage Calculator — Build Better Bread Recipes';
+const description = 'Calculate baker’s percentages for any bread recipe. Enter flour and ingredient weights to see hydration and ratios instantly.';
+const canonical = `${Astro.site?.toString().replace(/\/$/, '') ?? 'https://recipescalculator.com'}/tools/bakers-percentage-calculator/`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Baker\'s Percentage Calculator',
+    applicationCategory: 'LifestyleApplication',
+    operatingSystem: 'Any',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    description,
+    url: canonical,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'What is baker’s percentage?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Baker’s percentage expresses every ingredient in a bread recipe as a percentage of the total flour weight. Flour is always 100%, so water, salt, and yeast are shown relative to that.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What is a good hydration percentage for bread?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Most sandwich breads are around 60–65% hydration, artisan loaves are often 70–80%, and ciabatta or focaccia can reach 80% or higher. Higher hydration creates more open crumb but is harder to handle.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<ToolLayout title={title} description={description} canonical={canonical} jsonLd={jsonLd}>
+  <p class="text-slate-600 dark:text-slate-400 mb-6">
+    Baker’s percentages make it easy to scale bread recipes and compare formulas. Enter your total flour weight and the weight of each ingredient, and the calculator shows every ingredient as a percentage of the flour.
+  </p>
+
+  <BakersPercentage />
+
+  <section class="mt-12 prose prose-slate max-w-none">
+    <h2 class="dark:text-slate-100">Why baker’s percentages matter</h2>
+    <p>
+      When flour is always 100%, you can quickly see the hydration of a dough, compare recipes, and scale batches without doing complex math. A recipe with 500g flour and 350g water has 70% hydration — easy to read and easy to scale.
+    </p>
+
+    <h2 class="dark:text-slate-100">Typical baker’s percentages</h2>
+    <ul>
+      <li><strong>Water:</strong> 60–80% depending on bread style</li>
+      <li><strong>Salt:</strong> 1.8–2.2%</li>
+      <li><strong>Yeast:</strong> 0.5–2% (lower for long ferments)</li>
+      <li><strong>Sugar/fat:</strong> 0–10% for enriched doughs</li>
+    </ul>
+
+    <h2 class="dark:text-slate-100">Recommended bread baking tools</h2>
+    <p>
+      A digital scale is essential for baker’s percentages. Browse
+      <AffiliateLink href="https://www.amazon.com/s?k=digital+kitchen+scale+baking" label="digital kitchen scales" /> or
+      <AffiliateLink href="https://www.kingarthurbaking.com/shop" label="King Arthur Baking tools" /> for quality options.
+    </p>
+  </section>
+</ToolLayout>

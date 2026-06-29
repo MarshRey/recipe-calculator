@@ -1,0 +1,368 @@
+---
+const densityMap: Record<string, number> = {
+  'all-purpose flour': 120,
+  'bread flour': 127,
+  'cake flour': 114,
+  'granulated sugar': 200,
+  'brown sugar': 213,
+  'powdered sugar': 120,
+  butter: 227,
+  'cocoa powder': 85,
+  honey: 340,
+  milk: 240,
+  water: 237,
+  oil: 218,
+  'table salt': 273,
+  'baking powder': 192,
+  'baking soda': 230,
+  'rolled oats': 90,
+};
+
+const unitMap: Record<string, number> = {
+  cup: 1,
+  tbsp: 0.0625,
+  tsp: 0.0208333,
+  oz: 0.125,
+  lb: 2,
+  g: 0.00422675,
+  kg: 4.22675,
+  ml: 0.00422675,
+};
+---
+
+<div data-recipe-scaler class="space-y-8">
+  <form data-scaler-form class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <div class="grid gap-6 sm:grid-cols-2 mb-6">
+      <div>
+        <label for="original-servings" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Original Servings</label>
+        <input
+          type="number"
+          id="original-servings"
+          data-input="originalServings"
+          min="1"
+          step="1"
+          value="12"
+          class="mt-1 block w-full rounded-md border-slate-300 py-2 px-3 text-slate-900 focus:border-primary-500 focus:ring-primary-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+        />
+      </div>
+      <div>
+        <label for="target-servings" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Target Servings</label>
+        <input
+          type="number"
+          id="target-servings"
+          data-input="targetServings"
+          min="1"
+          step="1"
+          value="24"
+          class="mt-1 block w-full rounded-md border-slate-300 py-2 px-3 text-slate-900 focus:border-primary-500 focus:ring-primary-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+        />
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">Ingredients</h2>
+      <button
+        type="button"
+        data-add-ingredient
+        class="inline-flex items-center justify-center rounded-lg bg-primary-600 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-700 transition-colors"
+      >
+        Add Ingredient
+      </button>
+    </div>
+
+    <div data-ingredients-list class="space-y-3">
+      <!-- Ingredient rows injected by JS -->
+    </div>
+
+    <div class="mt-6 pt-6 border-t border-slate-200 dark:border-slate-700">
+      <label class="flex items-center gap-3 cursor-pointer">
+        <input
+          type="checkbox"
+          data-input="showWeights"
+          class="h-5 w-5 rounded border-slate-300 text-primary-600 focus:ring-primary-500 dark:border-slate-600 dark:bg-slate-800"
+        />
+        <span class="text-slate-700 dark:text-slate-300">Show weights in grams for common baking ingredients</span>
+      </label>
+    </div>
+  </form>
+
+  <div data-results class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
+      <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">Scaled Recipe</h2>
+      <div class="flex gap-2">
+        <button
+          type="button"
+          data-copy-results
+          class="inline-flex items-center justify-center rounded-lg bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-200 transition-colors dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+        >
+          Copy
+        </button>
+        <button
+          type="button"
+          data-print-results
+          class="inline-flex items-center justify-center rounded-lg bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-200 transition-colors dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+        >
+          Print
+        </button>
+      </div>
+    </div>
+    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">
+      Scaling factor: <span data-scale-factor class="font-semibold">2.00x</span>
+    </p>
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-sm">
+        <thead>
+          <tr class="border-b border-slate-200 dark:border-slate-800">
+            <th class="py-3 px-4 text-left font-semibold text-slate-900 dark:text-slate-100">Ingredient</th>
+            <th class="py-3 px-4 text-right font-semibold text-slate-900 dark:text-slate-100">Scaled Amount</th>
+            <th class="py-3 px-4 text-right font-semibold text-slate-900 dark:text-slate-100 hidden" data-weight-header>Weight (grams)</th>
+          </tr>
+        </thead>
+        <tbody data-results-body></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script is:inline define:vars={{ densityMap, unitMap }}>
+  (function () {
+    'use strict';
+
+    const COMMON_INGREDIENTS = Object.keys(densityMap);
+
+    function createRow() {
+      const div = document.createElement('div');
+      div.className = 'grid gap-3 sm:grid-cols-12 items-end';
+      div.innerHTML = `
+        <div class="sm:col-span-5">
+          <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Ingredient</label>
+          <input
+            type="text"
+            data-ingredient-name
+            list="common-ingredients"
+            placeholder="e.g. all-purpose flour"
+            class="block w-full rounded-md border-slate-300 py-2 px-3 text-slate-900 focus:border-primary-500 focus:ring-primary-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+          />
+        </div>
+        <div class="sm:col-span-3">
+          <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Amount</label>
+          <input
+            type="number"
+            data-ingredient-amount
+            min="0"
+            step="any"
+            placeholder="2"
+            class="block w-full rounded-md border-slate-300 py-2 px-3 text-slate-900 focus:border-primary-500 focus:ring-primary-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+          />
+        </div>
+        <div class="sm:col-span-3">
+          <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Unit</label>
+          <select
+            data-ingredient-unit
+            class="block w-full rounded-md border-slate-300 py-2 px-3 text-slate-900 focus:border-primary-500 focus:ring-primary-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+          >
+            <option value="cup">cups</option>
+            <option value="tbsp">tbsp</option>
+            <option value="tsp">tsp</option>
+            <option value="oz">oz</option>
+            <option value="lb">lb</option>
+            <option value="g">g</option>
+            <option value="kg">kg</option>
+            <option value="ml">ml</option>
+          </select>
+        </div>
+        <div class="sm:col-span-1">
+          <button
+            type="button"
+            data-remove-ingredient
+            class="w-full inline-flex items-center justify-center rounded-lg bg-red-50 px-3 py-2 text-sm font-semibold text-red-600 hover:bg-red-100 transition-colors dark:bg-red-900/20 dark:text-red-400 dark:hover:bg-red-900/30"
+          >
+            ×
+          </button>
+        </div>
+      `;
+      return div;
+    }
+
+    function parseValue(value) {
+      const num = parseFloat(value);
+      return isNaN(num) ? 0 : num;
+    }
+
+    function formatNumber(num) {
+      if (num === 0) return '0';
+      const rounded = Math.round(num * 100) / 100;
+      return rounded.toLocaleString();
+    }
+
+    function convertToCups(amount, unit) {
+      return amount * (unitMap[unit] || 0);
+    }
+
+    function convertFromCups(cups, unit) {
+      if (!unitMap[unit]) return 0;
+      return cups / unitMap[unit];
+    }
+
+    function getDensity(name) {
+      if (!name) return 0;
+      const key = name.toLowerCase().trim();
+      return densityMap[key] || 0;
+    }
+
+    function init(container) {
+      const form = container.querySelector('[data-scaler-form]');
+      const list = container.querySelector('[data-ingredients-list]');
+      const originalServings = container.querySelector('[data-input="originalServings"]');
+      const targetServings = container.querySelector('[data-input="targetServings"]');
+      const showWeights = container.querySelector('[data-input="showWeights"]');
+      const resultsBody = container.querySelector('[data-results-body]');
+      const scaleFactorEl = container.querySelector('[data-scale-factor]');
+      const weightHeader = container.querySelector('[data-weight-header]');
+      const copyBtn = container.querySelector('[data-copy-results]');
+      const printBtn = container.querySelector('[data-print-results]');
+
+      if (!form || !list) return;
+
+      // Create datalist
+      const datalist = document.createElement('datalist');
+      datalist.id = 'common-ingredients';
+      COMMON_INGREDIENTS.forEach((ing) => {
+        const option = document.createElement('option');
+        option.value = ing;
+        datalist.appendChild(option);
+      });
+      container.appendChild(datalist);
+
+      function addRow() {
+        const row = createRow();
+        row.querySelector('[data-remove-ingredient]')?.addEventListener('click', () => {
+          row.remove();
+          update();
+        });
+        row.querySelectorAll('input, select').forEach((el) => {
+          el.addEventListener('input', update);
+          el.addEventListener('change', update);
+        });
+        list.appendChild(row);
+      }
+
+      container.querySelector('[data-add-ingredient]')?.addEventListener('click', addRow);
+
+      function getScaleFactor() {
+        const original = parseValue(originalServings?.value) || 1;
+        const target = parseValue(targetServings?.value) || 1;
+        return target / original;
+      }
+
+      function update() {
+        const factor = getScaleFactor();
+        if (scaleFactorEl) scaleFactorEl.textContent = `${formatNumber(factor)}x`;
+
+        const rows = list.querySelectorAll(':scope > div');
+        const showGrams = showWeights?.checked ?? false;
+        if (weightHeader) {
+          weightHeader.classList.toggle('hidden', !showGrams);
+        }
+
+        resultsBody.innerHTML = '';
+        rows.forEach((row) => {
+          const name = row.querySelector('[data-ingredient-name]')?.value || '';
+          const amount = parseValue(row.querySelector('[data-ingredient-amount]')?.value);
+          const unit = row.querySelector('[data-ingredient-unit]')?.value || 'cup';
+
+          if (!name || amount <= 0) return;
+
+          const scaledAmount = amount * factor;
+          const density = getDensity(name);
+          const cups = convertToCups(scaledAmount, unit);
+          const grams = density > 0 ? Math.round(cups * density) : 0;
+
+          const tr = document.createElement('tr');
+          tr.className = 'border-b border-slate-200 dark:border-slate-800';
+          tr.innerHTML = `
+            <td class="py-3 px-4 font-medium text-slate-900 dark:text-slate-100">${name}</td>
+            <td class="py-3 px-4 text-right text-slate-700 dark:text-slate-300">${formatNumber(scaledAmount)} ${unit}</td>
+            ${showGrams && grams > 0 ? `<td class="py-3 px-4 text-right text-slate-700 dark:text-slate-300">${grams} g</td>` : `<td class="py-3 px-4 text-right text-slate-500 dark:text-slate-500 hidden" data-weight-header></td>`}
+          `;
+          resultsBody.appendChild(tr);
+        });
+
+        if (resultsBody.children.length === 0) {
+          resultsBody.innerHTML = `
+            <tr>
+              <td colspan="${showGrams ? 3 : 2}" class="py-6 px-4 text-center text-slate-500 dark:text-slate-400">
+                Add ingredients above to see your scaled recipe.
+              </td>
+            </tr>
+          `;
+        }
+      }
+
+      copyBtn?.addEventListener('click', () => {
+        const factor = getScaleFactor();
+        const rows = list.querySelectorAll(':scope > div');
+        const showGrams = showWeights?.checked ?? false;
+        let text = `Scaled Recipe (${formatNumber(factor)}x)\n\n`;
+        rows.forEach((row) => {
+          const name = row.querySelector('[data-ingredient-name]')?.value || '';
+          const amount = parseValue(row.querySelector('[data-ingredient-amount]')?.value);
+          const unit = row.querySelector('[data-ingredient-unit]')?.value || 'cup';
+          if (!name || amount <= 0) return;
+          const scaled = amount * factor;
+          const density = getDensity(name);
+          const cups = convertToCups(scaled, unit);
+          const grams = density > 0 ? Math.round(cups * density) : 0;
+          text += `- ${formatNumber(scaled)} ${unit} ${name}`;
+          if (showGrams && grams > 0) text += ` (${grams}g)`;
+          text += '\n';
+        });
+        navigator.clipboard.writeText(text).then(
+          () => {
+            const original = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => (copyBtn.textContent = original), 1500);
+          },
+          () => {
+            copyBtn.textContent = 'Copy failed';
+            setTimeout(() => (copyBtn.textContent = 'Copy'), 1500);
+          }
+        );
+      });
+
+      printBtn?.addEventListener('click', () => {
+        window.print();
+      });
+
+      form.addEventListener('input', update);
+      form.addEventListener('change', update);
+
+      // Add default rows
+      addRow();
+      addRow();
+      addRow();
+
+      // Set placeholder defaults
+      const firstRows = list.querySelectorAll(':scope > div');
+      if (firstRows[0]) {
+        firstRows[0].querySelector('[data-ingredient-name]').value = 'all-purpose flour';
+        firstRows[0].querySelector('[data-ingredient-amount]').value = '2';
+        firstRows[0].querySelector('[data-ingredient-unit]').value = 'cup';
+      }
+      if (firstRows[1]) {
+        firstRows[1].querySelector('[data-ingredient-name]').value = 'granulated sugar';
+        firstRows[1].querySelector('[data-ingredient-amount]').value = '1';
+        firstRows[1].querySelector('[data-ingredient-unit]').value = 'cup';
+      }
+      if (firstRows[2]) {
+        firstRows[2].querySelector('[data-ingredient-name]').value = 'butter';
+        firstRows[2].querySelector('[data-ingredient-amount]').value = '0.5';
+        firstRows[2].querySelector('[data-ingredient-unit]').value = 'cup';
+      }
+
+      update();
+    }
+
+    document.querySelectorAll('[data-recipe-scaler]').forEach(init);
+  })();
+</script>

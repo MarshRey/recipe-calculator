@@ -1,0 +1,71 @@
+---
+import ToolLayout from '../../components/ToolLayout.astro';
+
+const title = 'Blog — Baking Tips & Recipe Math';
+const description = 'Practical guides for scaling recipes, converting pan sizes, using baker’s percentages, and baking with weight instead of volume.';
+
+const posts = [
+  {
+    title: 'How to Double a Recipe (Without Ruining It)',
+    description: 'Learn how to double a recipe the right way. Scale ingredients, adjust pans, and avoid common mistakes when making bigger batches.',
+    href: '/blog/how-to-double-a-recipe/',
+    date: 'June 26, 2026',
+  },
+  {
+    title: 'Cake Pan Size Conversions: How to Substitute Pans',
+    description: 'Learn how to convert cake pan sizes by area. Swap round, square, and rectangular pans without overflowing or drying out your cake.',
+    href: '/blog/cake-pan-size-conversions/',
+    date: 'June 26, 2026',
+  },
+  {
+    title: 'Baker’s Percentages Explained (With Examples)',
+    description: 'Learn how baker’s percentages work. Calculate hydration, scale bread recipes, and compare formulas using flour as the baseline.',
+    href: '/blog/bakers-percentages-explained/',
+    date: 'June 26, 2026',
+  },
+  {
+    title: 'Grams vs. Cups in Baking: Why Weight Wins',
+    description: 'Discover why weighing ingredients in grams is more accurate than measuring by cups. Learn common conversions and how they affect your baked goods.',
+    href: '/blog/grams-vs-cups-in-baking/',
+    date: 'June 26, 2026',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: title,
+  description,
+  url: Astro.url.toString(),
+  blogPost: posts.map((post) => ({
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.description,
+    url: post.href,
+    datePublished: post.date,
+  })),
+};
+---
+
+<ToolLayout title={title} description={description} jsonLd={jsonLd}>
+  <p class="text-slate-600 dark:text-slate-400 mb-8">
+    Practical baking guides for home bakers. Learn how to scale recipes, convert pans, and bake more consistently.
+  </p>
+
+  <ul class="grid gap-6">
+    {
+      posts.map((post) => (
+        <li>
+          <a
+            href={post.href}
+            class="block rounded-xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md hover:border-primary-300 transition-all dark:border-slate-800 dark:bg-slate-900 dark:hover:border-primary-700"
+          >
+            <p class="text-sm text-slate-500 dark:text-slate-400">{post.date}</p>
+            <h2 class="mt-2 text-xl font-semibold text-slate-900 dark:text-slate-100">{post.title}</h2>
+            <p class="mt-2 text-slate-600 dark:text-slate-400">{post.description}</p>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</ToolLayout>

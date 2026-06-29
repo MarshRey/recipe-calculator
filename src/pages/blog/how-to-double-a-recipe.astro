@@ -1,0 +1,77 @@
+---
+import ToolLayout from '../../components/ToolLayout.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+
+const title = 'How to Double a Recipe (Without Ruining It)';
+const description = 'Learn how to double a recipe the right way. Scale ingredients, adjust pans, and avoid common mistakes when making bigger batches.';
+const publishDate = '2026-06-26';
+const canonical = `${Astro.site?.toString().replace(/\/$/, '') ?? 'https://recipescalculator.com'}/blog/how-to-double-a-recipe/`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  author: {
+    '@type': 'Organization',
+    name: 'Recipes Calculator',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Recipes Calculator',
+  },
+  datePublished: publishDate,
+  dateModified: publishDate,
+  url: canonical,
+};
+---
+
+<ToolLayout title={title} description={description} canonical={canonical} jsonLd={jsonLd}>
+  <div class="prose prose-slate max-w-none">
+    <p>
+      Doubling a recipe sounds simple — just multiply every ingredient by two. But baking is chemistry, and small mistakes can lead to dry cakes, dense cookies, or overflowing pans. This guide walks you through how to double a recipe safely and get great results every time.
+    </p>
+
+    <h2>Start with a recipe scaler</h2>
+    <p>
+      The easiest way to double a recipe is to use a <a href="/">recipe scaler</a>. Enter your original ingredients and set the multiplier to 2 (or enter original and target servings), and the tool calculates the new amounts for you. This removes arithmetic errors and keeps your ratios consistent.
+    </p>
+
+    <h2>Adjust the pan size</h2>
+    <p>
+      A doubled batch needs more space. If you pour double the batter into the same pan, it will overflow or bake unevenly. Use a pan with roughly twice the area, or split the batter between two pans of the original size. Our <a href="/tools/pan-size-converter/">pan size converter</a> can help you find the right pan.
+    </p>
+
+    <h2>Watch leavening agents</h2>
+    <p>
+      Baking powder and baking soda do not always scale perfectly. When you double a recipe, you can usually double these too, but very large batches may need slight adjustments. If a doubled cake rises too much and then collapses, reduce the leavening by about 25% next time.
+    </p>
+
+    <h2>Mix in batches if needed</h2>
+    <p>
+      Doubling a recipe can exceed the capacity of a standard stand mixer bowl. Mix wet and dry ingredients separately, then combine in the largest bowl you have. This prevents flour from flying out and ensures everything is evenly incorporated.
+    </p>
+
+    <h2>Adjust baking time and temperature</h2>
+    <p>
+      Larger volumes take longer to bake, but they can also brown faster on the outside. A good rule of thumb is to keep the oven temperature the same and start checking for doneness at the original bake time. Add time in 5-minute increments until a toothpick comes out clean.
+    </p>
+
+    <h2>Common mistakes to avoid</h2>
+    <ul>
+      <li><strong>Overmixing:</strong> Larger batches can take longer to combine, but overmixing develops gluten and makes baked goods tough.</li>
+      <li><strong>Wrong pan depth:</strong> Batter that is too deep may not bake through; batter that is too shallow can dry out.</li>
+      <li><strong>Ignoring salt and spices:</strong> These can usually be doubled, but very strong spices like cinnamon or cloves may need a lighter hand.</li>
+    </ul>
+
+    <h2>Use a scale for accuracy</h2>
+    <p>
+      The most reliable way to double a recipe is to weigh ingredients in grams. Weight scales perfectly, while volume measurements (cups of flour, for example) can vary by 20% or more. A digital kitchen scale is one of the best investments a home baker can make. Browse <AffiliateLink href="https://www.amazon.com/s?k=digital+kitchen+scale" label="digital kitchen scales" /> to find one that fits your budget.
+    </p>
+
+    <h2>Conclusion</h2>
+    <p>
+      Doubling a recipe is straightforward when you scale carefully, choose the right pan, and adjust bake time. Use our free <a href="/">recipe scaler</a> to do the math instantly, then bake with confidence.
+    </p>
+  </div>
+</ToolLayout>

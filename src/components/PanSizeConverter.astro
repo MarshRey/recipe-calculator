@@ -1,0 +1,157 @@
+---
+---
+
+<div data-pan-converter class="space-y-8">
+  <form data-converter-form class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <div class="grid gap-6 sm:grid-cols-2">
+      <div class="space-y-4">
+        <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">Original Pan</h2>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Shape</label>
+          <select data-original-shape class="mt-1 block w-full rounded-md border-slate-300 py-2 px-3 text-slate-900 focus:border-primary-500 focus:ring-primary-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100">
+            <option value="round">Round</option>
+            <option value="square">Square</option>
+            <option value="rectangular">Rectangular</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Width / Diameter (in)</label>
+            <input type="number" data-original-width min="0" step="0.5" value="9" class="mt-1 block w-full rounded-md border-slate-300 py-2 px-3 text-slate-900 focus:border-primary-500 focus:ring-primary-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100" />
+          </div>
+          <div data-original-length-wrapper class="hidden">
+            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Length (in)</label>
+            <input type="number" data-original-length min="0" step="0.5" value="13" class="mt-1 block w-full rounded-md border-slate-300 py-2 px-3 text-slate-900 focus:border-primary-500 focus:ring-primary-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100" />
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">Target Pan</h2>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Shape</label>
+          <select data-target-shape class="mt-1 block w-full rounded-md border-slate-300 py-2 px-3 text-slate-900 focus:border-primary-500 focus:ring-primary-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100">
+            <option value="round">Round</option>
+            <option value="square">Square</option>
+            <option value="rectangular">Rectangular</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Width / Diameter (in)</label>
+            <input type="number" data-target-width min="0" step="0.5" value="8" class="mt-1 block w-full rounded-md border-slate-300 py-2 px-3 text-slate-900 focus:border-primary-500 focus:ring-primary-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100" />
+          </div>
+          <div data-target-length-wrapper class="hidden">
+            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Length (in)</label>
+            <input type="number" data-target-length min="0" step="0.5" value="9" class="mt-1 block w-full rounded-md border-slate-300 py-2 px-3 text-slate-900 focus:border-primary-500 focus:ring-primary-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <div data-results class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-4">Conversion Result</h2>
+    <div class="grid gap-4 sm:grid-cols-3">
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-900">
+        <p class="text-sm text-slate-600 dark:text-slate-400">Original Area</p>
+        <p data-result-original class="text-2xl font-bold text-slate-900 dark:text-slate-100">-</p>
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-900">
+        <p class="text-sm text-slate-600 dark:text-slate-400">Target Area</p>
+        <p data-result-target class="text-2xl font-bold text-slate-900 dark:text-slate-100">-</p>
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-900">
+        <p class="text-sm text-slate-600 dark:text-slate-400">Scale Factor</p>
+        <p data-result-factor class="text-2xl font-bold text-primary-600 dark:text-primary-400">-</p>
+      </div>
+    </div>
+    <p data-result-advice class="mt-4 text-slate-600 dark:text-slate-400"></p>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    'use strict';
+
+    function parseValue(value) {
+      const num = parseFloat(value);
+      return isNaN(num) ? 0 : num;
+    }
+
+    function formatNumber(num) {
+      return Math.round(num * 100) / 100;
+    }
+
+    function getArea(shape, width, length) {
+      if (shape === 'round') {
+        return Math.PI * Math.pow(width / 2, 2);
+      }
+      if (shape === 'square') {
+        return width * width;
+      }
+      return width * length;
+    }
+
+    function init(container) {
+      const form = container.querySelector('[data-converter-form]');
+      const originalShape = container.querySelector('[data-original-shape]');
+      const targetShape = container.querySelector('[data-target-shape]');
+      const originalWidth = container.querySelector('[data-original-width]');
+      const targetWidth = container.querySelector('[data-target-width]');
+      const originalLength = container.querySelector('[data-original-length]');
+      const targetLength = container.querySelector('[data-target-length]');
+      const originalLengthWrapper = container.querySelector('[data-original-length-wrapper]');
+      const targetLengthWrapper = container.querySelector('[data-target-length-wrapper]');
+      const resultOriginal = container.querySelector('[data-result-original]');
+      const resultTarget = container.querySelector('[data-result-target]');
+      const resultFactor = container.querySelector('[data-result-factor]');
+      const resultAdvice = container.querySelector('[data-result-advice]');
+
+      function updateVisibility() {
+        const oShape = originalShape?.value || 'round';
+        const tShape = targetShape?.value || 'round';
+        originalLengthWrapper?.classList.toggle('hidden', oShape !== 'rectangular');
+        targetLengthWrapper?.classList.toggle('hidden', tShape !== 'rectangular');
+      }
+
+      function update() {
+        updateVisibility();
+
+        const oShape = originalShape?.value || 'round';
+        const tShape = targetShape?.value || 'round';
+        const oWidth = parseValue(originalWidth?.value);
+        const tWidth = parseValue(targetWidth?.value);
+        const oLength = parseValue(originalLength?.value);
+        const tLength = parseValue(targetLength?.value);
+
+        const originalArea = getArea(oShape, oWidth, oLength);
+        const targetArea = getArea(tShape, tWidth, tLength);
+
+        if (resultOriginal) resultOriginal.textContent = `${formatNumber(originalArea)} in²`;
+        if (resultTarget) resultTarget.textContent = `${formatNumber(targetArea)} in²`;
+
+        if (targetArea > 0) {
+          const factor = targetArea / originalArea;
+          if (resultFactor) resultFactor.textContent = `${formatNumber(factor)}x`;
+
+          let advice = '';
+          if (factor > 1.3) {
+            advice = `The target pan is about ${formatNumber(factor)} times larger. You can multiply all ingredients by ${formatNumber(factor)} and still have enough batter, but watch the baking time — a larger pan may need slightly less time per unit of volume.`;
+          } else if (factor < 0.7) {
+            advice = `The target pan is about ${formatNumber(factor)} times smaller. Reduce all ingredients by this factor, or the batter may overflow. Baking time will likely be shorter.`;
+          } else {
+            advice = `The pans are close in size. You can usually use the recipe as-is, but check for doneness a few minutes early if the target pan is slightly smaller.`;
+          }
+          if (resultAdvice) resultAdvice.textContent = advice;
+        }
+      }
+
+      form?.addEventListener('input', update);
+      form?.addEventListener('change', update);
+      update();
+    }
+
+    document.querySelectorAll('[data-pan-converter]').forEach(init);
+  })();
+</script>

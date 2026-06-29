@@ -1,0 +1,61 @@
+---
+import ToolLayout from '../components/ToolLayout.astro';
+
+const title = 'Terms of Service — Recipes Calculator';
+const description = 'Read the terms of service for using the Recipes Calculator website and tools.';
+const lastUpdated = '2026-06-26';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url: Astro.url.toString(),
+};
+---
+
+<ToolLayout title={title} description={description} jsonLd={jsonLd}>
+  <div class="prose prose-slate max-w-none">
+    <p class="text-sm text-slate-500 dark:text-slate-400">Last updated: {lastUpdated}</p>
+
+    <h2>Acceptance of terms</h2>
+    <p>
+      By accessing or using Recipes Calculator, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the Service.
+    </p>
+
+    <h2>Description of service</h2>
+    <p>
+      Recipes Calculator provides free online tools for scaling recipes, converting pan sizes, calculating baker's percentages, and finding ingredient substitutions. All calculations run in your browser and do not require an account.
+    </p>
+
+    <h2>No warranties</h2>
+    <p>
+      The Service is provided "as is" and "as available" without any warranties of any kind. While we strive for accuracy, we do not guarantee that calculations, conversions, or substitution suggestions will be correct for your specific recipe or dietary needs.
+    </p>
+
+    <h2>Acceptable use</h2>
+    <p>
+      You agree not to use the Service for any unlawful purpose, to interfere with its operation, or to attempt to gain unauthorized access to any part of the Service.
+    </p>
+
+    <h2>Intellectual property</h2>
+    <p>
+      All content, design, and code on this site are the property of Recipes Calculator unless otherwise noted. You may not reproduce, distribute, or create derivative works without our prior written consent.
+    </p>
+
+    <h2>Third-party links</h2>
+    <p>
+      The Service may contain links to third-party websites, including affiliate links to baking tools and ingredients. We are not responsible for the content or practices of those websites.
+    </p>
+
+    <h2>Limitation of liability</h2>
+    <p>
+      To the fullest extent permitted by law, Recipes Calculator shall not be liable for any direct, indirect, incidental, special, or consequential damages arising from your use of the Service.
+    </p>
+
+    <h2>Changes to terms</h2>
+    <p>
+      We may update these Terms of Service at any time. Your continued use of the Service after changes are posted constitutes acceptance of the revised terms.
+    </p>
+  </div>
+</ToolLayout>

@@ -1,0 +1,174 @@
+---
+import Layout from '../components/Layout.astro';
+import AdSense from '../components/AdSense.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import RecipeScaler from '../components/RecipeScaler.astro';
+import { Scale, ChefHat, Calculator, Shield } from '@lucide/astro';
+
+const title = 'Recipe Scaler — Free Baking & Cooking Calculator';
+const description = 'Scale any recipe up or down by servings or multiplier. Convert baking ingredients between volume and weight. Free, fast, and private.';
+const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+
+const features = [
+  {
+    icon: Scale,
+    title: 'Scale by Servings',
+    description: 'Enter original and target servings and the calculator adjusts every ingredient automatically.',
+  },
+  {
+    icon: Calculator,
+    title: 'Volume to Weight',
+    description: 'See gram weights for common baking ingredients like flour, sugar, and butter.',
+  },
+  {
+    icon: ChefHat,
+    title: 'Built for Bakers',
+    description: 'Includes densities for flour types, sugars, cocoa, oats, and more.',
+  },
+  {
+    icon: Shield,
+    title: 'Privacy First',
+    description: 'Your recipe stays in your browser. Nothing is sent to our servers.',
+  },
+];
+
+const guides = [
+  {
+    title: 'How to Double a Recipe',
+    href: '/blog/how-to-double-a-recipe/',
+  },
+  {
+    title: 'Cake Pan Size Conversions',
+    href: '/blog/cake-pan-size-conversions/',
+  },
+  {
+    title: 'Baker’s Percentages Explained',
+    href: '/blog/bakers-percentages-explained/',
+  },
+  {
+    title: 'Grams vs. Cups in Baking',
+    href: '/blog/grams-vs-cups-in-baking/',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Recipes Calculator',
+    url: Astro.site?.toString() ?? 'https://recipescalculator.com',
+    description,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Recipe Scaler',
+    applicationCategory: 'LifestyleApplication',
+    operatingSystem: 'Any',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    description,
+    url: `${Astro.site?.toString().replace(/\/$/, '') ?? 'https://recipescalculator.com'}/`,
+  },
+];
+---
+
+<Layout title={title} description={description} jsonLd={jsonLd}>
+  <section class="bg-gradient-to-b from-primary-50 to-white py-12 sm:py-16 dark:from-primary-950/30 dark:to-slate-950">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
+        Free Recipe Scaler
+      </h1>
+      <p class="mt-6 text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+        Scale recipes up or down by servings. Convert cups to grams for common baking ingredients. No sign-up needed.
+      </p>
+    </div>
+  </section>
+
+  <section class="pb-12 sm:pb-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      {adsenseClient && <AdSense client={adsenseClient} slot="1234567891" format="horizontal" className="mb-8" />}
+
+      <RecipeScaler />
+
+      {adsenseClient && <AdSense client={adsenseClient} slot="1234567892" format="rectangle" className="mt-8" />}
+    </div>
+  </section>
+
+  <section class="py-16 sm:py-20 border-t border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          features.map((feature) => (
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md transition-shadow dark:border-slate-800 dark:bg-slate-900">
+              <div class="mb-4 inline-flex items-center justify-center rounded-lg bg-primary-100 p-3 text-primary-700 dark:bg-primary-900/40 dark:text-primary-400">
+                <feature.icon size={24} />
+              </div>
+              <h3 class="text-lg font-semibold text-slate-900 dark:text-slate-100">{feature.title}</h3>
+              <p class="mt-2 text-slate-600 dark:text-slate-400">{feature.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-slate-200 bg-slate-50 py-16 dark:border-slate-800 dark:bg-slate-900">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100">More Baking Tools</h2>
+        <p class="mt-4 text-slate-600 dark:text-slate-400">Solve common recipe and baking problems.</p>
+      </div>
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <a href="/tools/pan-size-converter/" class="block rounded-xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md hover:border-primary-300 transition-all dark:border-slate-800 dark:bg-slate-950 dark:hover:border-primary-700">
+          <h3 class="text-lg font-semibold text-slate-900 dark:text-slate-100">Pan Size Converter</h3>
+          <p class="mt-2 text-slate-600 dark:text-slate-400">Swap one cake pan for another without guessing.</p>
+        </a>
+        <a href="/tools/bakers-percentage-calculator/" class="block rounded-xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md hover:border-primary-300 transition-all dark:border-slate-800 dark:bg-slate-950 dark:hover:border-primary-700">
+          <h3 class="text-lg font-semibold text-slate-900 dark:text-slate-100">Baker's Percentage</h3>
+          <p class="mt-2 text-slate-600 dark:text-slate-400">Build and scale bread formulas by flour weight.</p>
+        </a>
+        <a href="/tools/ingredient-substitutions/" class="block rounded-xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md hover:border-primary-300 transition-all dark:border-slate-800 dark:bg-slate-950 dark:hover:border-primary-700">
+          <h3 class="text-lg font-semibold text-slate-900 dark:text-slate-100">Ingredient Substitutions</h3>
+          <p class="mt-2 text-slate-600 dark:text-slate-400">Swap ingredients when you are out of something.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 sm:py-20 border-t border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100">Baking Guides</h2>
+        <p class="mt-4 text-slate-600 dark:text-slate-400">Learn the techniques behind better baking.</p>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          guides.map((guide) => (
+            <a href={guide.href} class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm hover:shadow-md hover:border-primary-300 transition-all dark:border-slate-800 dark:bg-slate-900 dark:hover:border-primary-700">
+              <Scale size={20} class="text-primary-600 dark:text-primary-400" />
+              <span class="font-medium text-slate-900 dark:text-slate-100">{guide.title}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-slate-200 bg-slate-50 py-16 dark:border-slate-800 dark:bg-slate-900">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100">Bake with confidence</h2>
+      <p class="mt-4 text-slate-600 dark:text-slate-400">
+        A good kitchen scale makes scaling recipes effortless. Here are scales we trust for home bakers.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-6">
+        <AffiliateLink href="https://www.amazon.com/s?k=kitchen+scale&ref=nb_sb_noss" label="Browse kitchen scales on Amazon" />
+        <AffiliateLink href="https://www.oxo.com/kitchen-scales" label="OXO Kitchen Scales" />
+      </div>
+      <p class="mt-4 text-xs text-slate-500 dark:text-slate-500">Affiliate links — we may earn a commission at no extra cost to you.</p>
+    </div>
+  </section>
+</Layout>

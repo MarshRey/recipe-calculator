@@ -1,0 +1,73 @@
+---
+import ToolLayout from '../../components/ToolLayout.astro';
+import PanSizeConverter from '../../components/PanSizeConverter.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+
+const title = 'Pan Size Converter — Swap Cake Pans Without Guessing';
+const description = 'Convert any cake pan size to another. Compare round, square, and rectangular pans by area and get the exact scaling factor for your recipe.';
+const canonical = `${Astro.site?.toString().replace(/\/$/, '') ?? 'https://recipescalculator.com'}/tools/pan-size-converter/`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Pan Size Converter',
+    applicationCategory: 'LifestyleApplication',
+    operatingSystem: 'Any',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    description,
+    url: canonical,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Can I use a 9 inch round pan instead of an 8 inch round pan?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'A 9 inch round pan is about 25% larger than an 8 inch round pan. You can use the same batter, but the cake will be slightly thinner and may bake a few minutes faster.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How do you calculate pan size conversion?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Calculate the area of each pan. For round pans, use πr². For square or rectangular pans, multiply length by width. Divide the target pan area by the original pan area to get the scale factor.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<ToolLayout title={title} description={description} canonical={canonical} jsonLd={jsonLd}>
+  <p class="text-slate-600 dark:text-slate-400 mb-6">
+    Switching cake pans does not have to be guesswork. Enter the original pan size and the pan you want to use, and this calculator shows you the area ratio and scale factor so you know whether to adjust your recipe.
+  </p>
+
+  <PanSizeConverter />
+
+  <section class="mt-12 prose prose-slate max-w-none">
+    <h2 class="dark:text-slate-100">Common pan substitutions</h2>
+    <ul>
+      <li><strong>8 inch round → 9 inch round:</strong> The 9 inch pan holds about 25% more. Use the same batter for a thinner cake.</li>
+      <li><strong>9 inch round → 8 inch round:</strong> Reduce batter by about 20% to avoid overflow.</li>
+      <li><strong>9×13 inch rectangular → two 9 inch rounds:</strong> Roughly equal total area, so the recipe splits evenly.</li>
+      <li><strong>9 inch round → 8 inch square:</strong> Very close in area; usually a straight swap.</li>
+    </ul>
+
+    <h2 class="dark:text-slate-100">Baking equipment we trust</h2>
+    <p>
+      A good set of pans and a reliable scale make substitutions much easier. Browse
+      <AffiliateLink href="https://www.amazon.com/s?k=baking+pans" label="baking pans on Amazon" /> or
+      <AffiliateLink href="https://www.oxo.com/bakeware" label="OXO bakeware" /> for durable options.
+    </p>
+  </section>
+</ToolLayout>

@@ -1,0 +1,55 @@
+---
+import ToolLayout from '../components/ToolLayout.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+
+const title = 'About — Recipes Calculator';
+const description = 'Learn more about Recipes Calculator, a free collection of baking tools for scaling recipes, converting pan sizes, and calculating baker’s percentages.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: title,
+  description,
+  url: Astro.url.toString(),
+};
+---
+
+<ToolLayout title={title} description={description} jsonLd={jsonLd}>
+  <div class="prose prose-slate max-w-none">
+    <p>
+      <strong>Recipes Calculator</strong> is a free collection of baking and kitchen tools. We build calculators that help home bakers scale recipes accurately, convert between pan sizes, calculate baker’s percentages, and find ingredient substitutions when supplies run low.
+    </p>
+
+    <h2 class="text-2xl font-bold text-slate-900 mt-8 mb-4 dark:text-slate-100">Why we built this</h2>
+    <p>
+      Baking is part science and part art, but the math does not have to be hard. Too many recipes fail because of simple conversion mistakes — a cup of flour that weighs too much, a pan that is too small, or a dough scaled incorrectly. We wanted a clean, fast place where anyone can get the numbers right.
+    </p>
+
+    <h2 class="text-2xl font-bold text-slate-900 mt-8 mb-4 dark:text-slate-100">Privacy first</h2>
+    <p>
+      All calculations happen in your browser. We do not store your recipes, track your usage, or require an account. The only thing we save is your dark-mode preference in localStorage.
+    </p>
+
+    <h2 class="text-2xl font-bold text-slate-900 mt-8 mb-4 dark:text-slate-100">How we calculate</h2>
+    <p>
+      Our recipe scaler uses standard ingredient density data to convert volume measurements to gram weights. Pan size conversions are based on geometric area. Baker’s percentages follow the professional convention where flour is always 100%. Every tool is designed to be simple, accurate, and transparent.
+    </p>
+
+    <h2 class="text-2xl font-bold text-slate-900 mt-8 mb-4 dark:text-slate-100">Recommended baking tools</h2>
+    <p>
+      A digital kitchen scale is the most important tool for consistent baking. We also recommend quality pans, an oven thermometer, and a good bench scraper. Browse
+      <AffiliateLink href="https://www.amazon.com/s?k=digital+kitchen+scale" label="digital kitchen scales" /> or
+      <AffiliateLink href="https://www.kingarthurbaking.com/shop" label="King Arthur Baking supplies" /> for trusted options.
+    </p>
+
+    <h2 class="text-2xl font-bold text-slate-900 mt-8 mb-4 dark:text-slate-100">Affiliate disclosure</h2>
+    <p>
+      Some links on this site are affiliate links. We only recommend products we believe are useful for home bakers. If you click a link and make a purchase, we may earn a small commission at no extra cost to you.
+    </p>
+
+    <h2 class="text-2xl font-bold text-slate-900 mt-8 mb-4 dark:text-slate-100">Get in touch</h2>
+    <p>
+      Have a suggestion, found a bug, or want to request a calculator? Visit our <a href="/contact/">contact page</a> and send us a message. We read every message and use feedback to improve the site.
+    </p>
+  </div>
+</ToolLayout>

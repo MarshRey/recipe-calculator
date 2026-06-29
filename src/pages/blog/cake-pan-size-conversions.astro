@@ -1,0 +1,86 @@
+---
+import ToolLayout from '../../components/ToolLayout.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+
+const title = 'Cake Pan Size Conversions: How to Substitute Pans';
+const description = 'Learn how to convert cake pan sizes by area. Swap round, square, and rectangular pans without overflowing or drying out your cake.';
+const publishDate = '2026-06-26';
+const canonical = `${Astro.site?.toString().replace(/\/$/, '') ?? 'https://recipescalculator.com'}/blog/cake-pan-size-conversions/`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  author: {
+    '@type': 'Organization',
+    name: 'Recipes Calculator',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Recipes Calculator',
+  },
+  datePublished: publishDate,
+  dateModified: publishDate,
+  url: canonical,
+};
+---
+
+<ToolLayout title={title} description={description} canonical={canonical} jsonLd={jsonLd}>
+  <div class="prose prose-slate max-w-none">
+    <p>
+      You found the perfect cake recipe, but it calls for a 9-inch round pan and you only have an 8-inch square. Do not panic. Most pans can be swapped if you know their area. This guide explains cake pan size conversions and how to adjust your recipe for the pan you have.
+    </p>
+
+    <h2>How to calculate pan area</h2>
+    <p>
+      The area of a pan tells you how much batter it can hold. For round pans, use the formula π × r². For square or rectangular pans, multiply length by width. Once you know both areas, divide the target pan area by the original pan area to get the scale factor.
+    </p>
+
+    <h2>Common pan sizes and areas</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Pan</th>
+          <th>Area</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>8 inch round</td><td>~50 in²</td></tr>
+        <tr><td>9 inch round</td><td>~64 in²</td></tr>
+        <tr><td>10 inch round</td><td>~79 in²</td></tr>
+        <tr><td>8 inch square</td><td>64 in²</td></tr>
+        <tr><td>9 inch square</td><td>81 in²</td></tr>
+        <tr><td>9×13 inch rectangular</td><td>117 in²</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Easy substitution rules</h2>
+    <ul>
+      <li><strong>Same area:</strong> Swap with no changes. A 9-inch round and 8-inch square are nearly identical.</li>
+      <li><strong>Target is 25% larger:</strong> Use the same batter for a slightly thinner cake; check doneness early.</li>
+      <li><strong>Target is 25% smaller:</strong> Reduce the batter by about 20–25% to avoid overflow.</li>
+      <li><strong>Different depth:</strong> A deeper pan needs more baking time; a shallower pan needs less.</li>
+    </ul>
+
+    <h2>Use a calculator for odd sizes</h2>
+    <p>
+      Not every substitution is obvious. Our <a href="/tools/pan-size-converter/">pan size converter</a> handles round, square, and rectangular pans and gives you the exact scale factor. It also warns you if the target pan is too small for the batter.
+    </p>
+
+    <h2>Baking time adjustments</h2>
+    <p>
+      When you change pan size, you change how the batter bakes. Thinner batter in a larger pan bakes faster; thicker batter in a smaller pan bakes slower. Start checking at the original recipe time and use a toothpick or cake tester to judge doneness.
+    </p>
+
+    <h2>Recommended cake pans</h2>
+    <p>
+      A few quality pans cover most recipes. A 9-inch round, an 8-inch square, and a 9×13-inch rectangular pan will handle the majority of cakes, brownies, and bars. Browse <AffiliateLink href="https://www.amazon.com/s?k=cake+pans" label="cake pans on Amazon" /> for durable options with straight sides and even heat distribution.
+    </p>
+
+    <h2>Conclusion</h2>
+    <p>
+      Pan size conversions are just math. Calculate the area, find the ratio, and adjust your recipe and bake time. Use our <a href="/tools/pan-size-converter/">pan size converter</a> to skip the calculations and bake with confidence.
+    </p>
+  </div>
+</ToolLayout>

@@ -1,0 +1,63 @@
+---
+import ToolLayout from '../../components/ToolLayout.astro';
+
+const title = 'Baking Tools — Recipe Scaler, Pan Converter & More';
+const description = 'Free baking calculators and kitchen tools. Scale recipes, convert pan sizes, calculate baker’s percentages, and find ingredient substitutions.';
+
+const tools = [
+  {
+    title: 'Recipe Scaler',
+    description: 'Scale any recipe up or down by servings or multiplier. Convert common ingredients to grams.',
+    href: '/',
+  },
+  {
+    title: 'Pan Size Converter',
+    description: 'Compare round, square, and rectangular pans by area and get the scale factor.',
+    href: '/tools/pan-size-converter/',
+  },
+  {
+    title: 'Baker\'s Percentage Calculator',
+    description: 'Calculate hydration and ingredient ratios for bread recipes.',
+    href: '/tools/bakers-percentage-calculator/',
+  },
+  {
+    title: 'Ingredient Substitutions',
+    description: 'Find reliable replacements for common baking and cooking ingredients.',
+    href: '/tools/ingredient-substitutions/',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: title,
+  itemListElement: tools.map((tool, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    url: tool.href,
+    name: tool.title,
+  })),
+};
+---
+
+<ToolLayout title={title} description={description} jsonLd={jsonLd}>
+  <p class="text-slate-600 dark:text-slate-400 mb-8">
+    All of our baking calculators run in your browser. No sign-up, no tracking, and no saved data.
+  </p>
+
+  <ul class="grid gap-4 sm:grid-cols-2">
+    {
+      tools.map((tool) => (
+        <li>
+          <a
+            href={tool.href}
+            class="block rounded-xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md hover:border-primary-300 transition-all dark:border-slate-800 dark:bg-slate-900 dark:hover:border-primary-700"
+          >
+            <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">{tool.title}</h2>
+            <p class="mt-2 text-slate-600 dark:text-slate-400">{tool.description}</p>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</ToolLayout>

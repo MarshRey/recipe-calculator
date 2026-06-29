@@ -1,0 +1,85 @@
+---
+import ToolLayout from '../../components/ToolLayout.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+
+const title = 'Grams vs. Cups in Baking: Why Weight Wins';
+const description = 'Discover why weighing ingredients in grams is more accurate than measuring by cups. Learn common conversions and how they affect your baked goods.';
+const publishDate = '2026-06-26';
+const canonical = `${Astro.site?.toString().replace(/\/$/, '') ?? 'https://recipescalculator.com'}/blog/grams-vs-cups-in-baking/`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  author: {
+    '@type': 'Organization',
+    name: 'Recipes Calculator',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Recipes Calculator',
+  },
+  datePublished: publishDate,
+  dateModified: publishDate,
+  url: canonical,
+};
+---
+
+<ToolLayout title={title} description={description} canonical={canonical} jsonLd={jsonLd}>
+  <div class="prose prose-slate max-w-none">
+    <p>
+      If you have ever followed a recipe exactly and still ended up with dry cookies or dense cake, the problem might be your measuring cups. Measuring by volume is fast but inconsistent, especially for dry ingredients. Weighing in grams is the single easiest way to improve your baking.
+    </p>
+
+    <h2>Why cups are unreliable</h2>
+    <p>
+      A cup of flour can weigh anywhere from 100 to 140 grams depending on how it is scooped, sifted, or packed. That is a difference of up to 40% in one ingredient. Brown sugar, cocoa powder, and oats have similar problems. Small errors add up, especially in recipes with delicate chemistry.
+    </p>
+
+    <h2>Why grams are better</h2>
+    <p>
+      A gram is a gram everywhere. When you weigh ingredients, you get the same result whether you are in Denver or Dubai. Weight also makes scaling simple. If a recipe calls for 250 grams of flour and you want to double it, you use 500 grams. No guessing.
+    </p>
+
+    <h2>Common baking conversions</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Ingredient</th>
+          <th>1 cup weight</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>All-purpose flour</td><td>120g</td></tr>
+        <tr><td>Granulated sugar</td><td>200g</td></tr>
+        <tr><td>Brown sugar, packed</td><td>213g</td></tr>
+        <tr><td>Powdered sugar</td><td>120g</td></tr>
+        <tr><td>Butter</td><td>227g</td></tr>
+        <tr><td>Cocoa powder</td><td>85g</td></tr>
+        <tr><td>Honey</td><td>340g</td></tr>
+        <tr><td>Rolled oats</td><td>90g</td></tr>
+      </tbody>
+    </table>
+
+    <h2>How to convert recipes</h2>
+    <p>
+      Our <a href="/">recipe scaler</a> shows gram weights for common baking ingredients automatically. Enter your recipe in cups, check the "Show weights in grams" option, and the calculator converts each ingredient using standard densities.
+    </p>
+
+    <h2>When volume is okay</h2>
+    <p>
+      Water, milk, and oil measure fairly consistently by volume, and small amounts of vanilla or lemon juice do not need to be weighed. But for flour, sugar, butter, and cocoa, a scale will always be more accurate.
+    </p>
+
+    <h2>Choosing a kitchen scale</h2>
+    <p>
+      Look for a scale that measures in grams, has a tare button, and can handle at least 5 kg. A 0.1-gram resolution is helpful for small amounts like yeast or salt. Browse <AffiliateLink href="https://www.amazon.com/s?k=digital+kitchen+scale+grams" label="digital scales with gram precision" /> to find a reliable model.
+    </p>
+
+    <h2>Conclusion</h2>
+    <p>
+      Switching from cups to grams is the fastest way to bake more consistently. Use our <a href="/">recipe scaler</a> to convert your favorite recipes and start baking with confidence.
+    </p>
+  </div>
+</ToolLayout>
